@@ -1,0 +1,52 @@
+{
+  "name": "@synamo/frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "dev:ws": "bun run dev-ws-server.ts",
+    "dev:full": "bun run dev-ws-server.ts & vite dev",
+    "dev:https": "bun run certs:self-signed && vite dev --https",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "bun run server.ts",
+    "start": "bun run build && bun run server.ts",
+    "start:https": "bun run build && TLS_DOMAIN=${TLS_DOMAIN:-localhost} bun run server.ts",
+    "certs:self-signed": "bash scripts/generate-self-signed.sh",
+    "certs:letsencrypt": "sudo bash scripts/setup-letsencrypt.sh",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@xyflow/svelte": "^1.0.0",
+    "better-sqlite3": "^11.0.0",
+    "dagre": "^0.8.5",
+    "echarts": "^5.5.0",
+    "idb": "^8.0.0",
+    "synamo": "file:../synamo/dist/"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-auto": "^3.0.0",
+    "@sveltejs/adapter-node": "^2.0.0",
+    "@sveltejs/kit": "^2.0.0",
+    "@sveltejs/vite-plugin-svelte": "^4.0.0",
+    "@testing-library/svelte": "^5.0.0",
+    "@types/better-sqlite3": "^7.6.8",
+    "@types/dagre": "^0.7.52",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "prettier-plugin-svelte": "^3.0.0",
+    "svelte": "^5.0.0",
+    "svelte-check": "^4.0.0",
+    "typescript": "^5.5.0",
+    "vite": "^6.0.0",
+    "vitest": "^2.0.0"
+  }
+}
